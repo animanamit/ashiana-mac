@@ -1,0 +1,90 @@
+# Ashiana macOS App Migration Plan
+
+## What was verified from Addy
+
+- The public website is a Next.js site deployed on Vercel.
+- The website copy says the desktop app is native and built with Swift + AppKit.
+- The site also explicitly says it is not an Electron wrapper.
+
+Note: This is based on public website claims. The app source code is not public.
+
+## Recommendation for Ashiana
+
+Build a native macOS client (SwiftUI + AppKit where needed) and keep your current backend stack:
+
+- Convex stays as your real-time backend and data model.
+- Existing Next.js API routes stay as your server-side integration layer for secrets/OAuth.
+- macOS app consumes Convex + API routes directly.
+
+This gives you Addy-style native UX without rewriting backend logic first.
+
+## Current web-app integration points to preserve
+
+- Better Auth endpoint: `app/api/auth/[...all]/route.ts`
+- Oura OAuth + data routes:
+  - `app/api/oura/auth/route.ts`
+  - `app/api/oura/callback/route.ts`
+  - `app/api/oura/data/route.ts`
+- LeetCode import routes:
+  - `app/api/leetcode/import/route.ts`
+  - `app/api/leetcode/import-batch/route.ts`
+- Convex client/auth bridge:
+  - `lib/auth-client.ts`
+  - `components/convex-provider.tsx`
+  - `components/auth/google-signin-button.tsx`
+
+## Phase plan
+
+### Phase 0: Backend contract hardening (1-2 days)
+
+- Freeze API contracts for auth, Oura, and import routes.
+- Add explicit JSON response schemas (document request and response shape).
+- Ensure all routes return stable machine-readable errors.
+
+### Phase 1: Native shell + auth (3-5 days)
+
+- Create `macos/AshianaMac` app (SwiftUI App lifecycle).
+- Implement login flow using `ASWebAuthenticationSession` against your Better Auth route.
+- Persist session tokens in Keychain.
+- Add basic Dashboard window + navigation shell.
+
+### Phase 2: Data modules (1-2 weeks)
+
+- Port features in this order:
+  1. LeetCode tracking + notes
+  2. Courses
+  3. Sleep/Oura
+  4. Review queue
+- Use Swift Charts for graphs.
+- Add local cache layer for fast startup/offline read.
+
+### Phase 3: Desktop polish (3-5 days)
+
+- Multi-window behavior where it improves workflow.
+- Global shortcuts, menu bar actions, and quick add.
+- Background refresh tasks for Oura + reminders.
+- Code signing, notarization, auto-update pipeline.
+
+## Native architecture
+
+- UI: SwiftUI first, AppKit only for advanced window/pane behavior.
+- Networking: `URLSession` + async/await.
+- Auth/session: Keychain + cookie/session bridging for web auth endpoints.
+- Storage/cache: SwiftData or SQLite (for local projection/cache).
+- Charts: Swift Charts.
+- Realtime:
+  - Start with polling and manual refresh.
+  - Add real-time subscriptions where Convex capabilities are mapped cleanly.
+
+## Key risk areas
+
+- OAuth redirect handling for desktop flows (Google + Oura).
+- Mapping Convex real-time behavior to native client semantics.
+- Keeping auth state consistent between API routes and native token storage.
+
+## Done criteria for first usable desktop release
+
+- Google sign-in works from native app.
+- Read/write for LeetCode and Courses works with existing Convex backend.
+- Oura connect/disconnect + sleep dashboard works.
+- Signed `.app` launches without terminal dependency.

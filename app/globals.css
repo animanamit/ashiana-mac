@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Theme configuration */
+@theme {
+  /* Custom background images */
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops));
+
+  /* Font families - Inter everywhere */
+  --font-family-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Border radius tokens */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Color tokens */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Chart colors */
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+
+  /* Animation configurations */
+  --animate-duration: 150ms;
+  --animate-spin: spin 1s linear infinite;
+  --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce: bounce 1s infinite;
+}
+
+/* CSS variables for light mode only */
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 250, 250, 250;
+  --background-end-rgb: 250, 250, 250;
+}
+
+@layer base {
+  :root {
+    /* Linear-inspired minimal palette */
+    --background: 0 0% 98%; /* #FAFAFA */
+    --foreground: 0 0% 9%; /* #171717 */
+    --card: 0 0% 100%; /* white */
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 9%; /* #171717 */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%; /* #F5F5F5 */
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%; /* #737373 */
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 92%; /* #EBEBEB */
+    --input: 0 0% 92%;
+    --ring: 0 0% 9%;
+    --chart-1: 142 76% 36%;
+    --chart-2: 47 100% 50%;
+    --chart-3: 0 84% 60%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.375rem; /* 6px */
+
+    /* Difficulty colors - muted but lighter hues */
+    --difficulty-easy: 142 45% 45%; /* Muted green, lighter */
+    --difficulty-easy-bg: 142 45% 96%; /* Very light green */
+    --difficulty-easy-border: 142 45% 85%; /* Light green border */
+
+    /* GitHub contributions graph colors */
+    --contrib-level-0: 0 0% 96%; /* Light gray for no contributions */
+    --contrib-level-1: 142 45% 90%; /* Very light green */
+    --contrib-level-2: 142 45% 70%; /* Light green */
+    --contrib-level-3: 142 45% 50%; /* Medium green */
+    --contrib-level-4: 142 45% 35%; /* Dark green */
+    --difficulty-medium: 45 60% 45%; /* Muted amber, lighter */
+    --difficulty-medium-bg: 45 60% 96%; /* Very light amber */
+    --difficulty-medium-border: 45 60% 85%; /* Light amber border */
+    --difficulty-hard: 0 55% 50%; /* Muted red, lighter */
+    --difficulty-hard-bg: 0 55% 96%; /* Very light red */
+    --difficulty-hard-border: 0 55% 85%; /* Light red border */
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Legacy component classes - keep for existing components that use them */
+@layer components {
+  /* Typography overrides */
+  .font-mono, .font-sans, .font-serif {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Difficulty badges with custom colors */
+  .badge-easy {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: hsl(var(--difficulty-easy-bg));
+    color: hsl(var(--difficulty-easy));
+    border: 1px solid hsl(var(--difficulty-easy-border));
+  }
+
+  .badge-medium {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: hsl(var(--difficulty-medium-bg));
+    color: hsl(var(--difficulty-medium));
+    border: 1px solid hsl(var(--difficulty-medium-border));
+  }
+
+  .badge-hard {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background-color: hsl(var(--difficulty-hard-bg));
+    color: hsl(var(--difficulty-hard));
+    border: 1px solid hsl(var(--difficulty-hard-border));
+  }
+
+  /* Syntax highlighting for code blocks */
+  .learning-note-content {
+    font-size: 0.875rem;
+    line-height: 1.625;
+  }
+
+  .learning-note-content pre {
+    background-color: hsl(var(--muted));
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    overflow-x: auto;
+    font-size: 0.75rem;
+    border: 1px solid hsl(var(--border));
+    margin: 0.5rem 0;
+  }
+
+  .learning-note-content code:not(pre code) {
+    background-color: hsl(var(--muted));
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .learning-note-content pre code {
+    background-color: transparent;
+    padding: 0;
+    border: none;
+  }
+
+  /* Syntax highlighting theme - matches app colors */
+  .learning-note-content .hljs {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+  }
+
+  .learning-note-content .hljs-keyword,
+  .learning-note-content .hljs-selector-tag,
+  .learning-note-content .hljs-literal,
+  .learning-note-content .hljs-section,
+  .learning-note-content .hljs-link {
+    color: hsl(var(--primary));
+    font-weight: 500;
+  }
+
+  .learning-note-content .hljs-function .hljs-keyword {
+    color: hsl(var(--primary));
+  }
+
+  .learning-note-content .hljs-subst {
+    color: hsl(var(--foreground));
+  }
+
+  .learning-note-content .hljs-string,
+  .learning-note-content .hljs-title,
+  .learning-note-content .hljs-name,
+  .learning-note-content .hljs-type,
+  .learning-note-content .hljs-attribute,
+  .learning-note-content .hljs-symbol,
+  .learning-note-content .hljs-bullet,
+  .learning-note-content .hljs-addition,
+  .learning-note-content .hljs-variable,
+  .learning-note-content .hljs-template-tag,
+  .learning-note-content .hljs-template-variable {
+    color: hsl(var(--difficulty-easy));
+  }
+
+  .learning-note-content .hljs-comment,
+  .learning-note-content .hljs-quote,
+  .learning-note-content .hljs-deletion {
+    color: hsl(var(--muted-foreground));
+    font-style: italic;
+  }
+
+  .learning-note-content .hljs-number,
+  .learning-note-content .hljs-regexp,
+  .learning-note-content .hljs-literal {
+    color: hsl(var(--difficulty-medium));
+  }
+
+  .learning-note-content .hljs-built_in,
+  .learning-note-content .hljs-builtin-name,
+  .learning-note-content .hljs-class .hljs-title {
+    color: hsl(var(--difficulty-hard));
+  }
+
+  .learning-note-content .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .learning-note-content .hljs-strong {
+    font-weight: bold;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-linear {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent;
+  }
+
+  .scrollbar-linear::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-linear::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-linear::-webkit-scrollbar-thumb {
+    background-color: rgb(203 213 225);
+    border-radius: 3px;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "path": ".next/static/chunks/app/**/*.js",
+      "maxSize": "50kb",
+      "compression": "gzip"
+    },
+    {
+      "path": ".next/static/chunks/vendors-*.js",
+      "maxSize": "400kb",
+      "compression": "gzip"
+    },
+    {
+      "path": ".next/static/chunks/recharts-*.js",
+      "maxSize": "300kb",
+      "compression": "gzip"
+    },
+    {
+      "path": ".next/static/chunks/ui-lib-*.js",
+      "maxSize": "80kb",
+      "compression": "gzip"
+    },
+    {
+      "path": ".next/static/css/*.css",
+      "maxSize": "120kb",
+      "compression": "gzip"
+    }
+  ],
+  "ci": {
+    "trackBranches": ["main", "master"],
+    "repoBranchBase": "main"
+  }
+}
