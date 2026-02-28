@@ -21,11 +21,14 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
   // User is not authenticated - show login page WITHOUT sidebar
   if (!currentUser) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-24">
-        <div className="w-full max-w-md space-y-8">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold">Welcome to Ashiana</h1>
-            <p className="mt-2 text-muted-foreground">Sign in to continue</p>
+      <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-background">
+        <div className="w-full max-w-sm space-y-8">
+          <div className="text-center space-y-3">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-[hsl(193_65%_42%)] text-white">
+              <span className="text-lg font-semibold">A</span>
+            </div>
+            <h1 className="text-2xl font-semibold tracking-tight">Welcome to Ashiana</h1>
+            <p className="text-sm text-muted-foreground">Sign in to continue</p>
           </div>
           <GoogleSignInButton />
         </div>

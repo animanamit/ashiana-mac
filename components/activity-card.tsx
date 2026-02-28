@@ -27,18 +27,18 @@ const getSportIcon = (sportType: string) => {
 const getSportColor = (sportType: string) => {
   switch (sportType.toLowerCase()) {
     case 'run':
-      return 'text-orange-600';
+      return 'text-orange-400';
     case 'ride':
     case 'cycling':
-      return 'text-blue-600';
+      return 'text-blue-400';
     case 'swim':
-      return 'text-cyan-600';
+      return 'text-cyan-400';
     case 'workout':
-      return 'text-green-600';
+      return 'text-green-400';
     case 'walk':
-      return 'text-purple-600';
+      return 'text-purple-400';
     default:
-      return 'text-orange-600';
+      return 'text-orange-400';
   }
 };
 
@@ -93,12 +93,12 @@ export function ActivityCard({ activity }: ActivityCardProps) {
   const hasElevation = activity.total_elevation_gain > 0;
   
   return (
-    <div className="bg-neutral-50 rounded-lg overflow-hidden">
+    <div className="bg-card rounded-lg border border-border/60 overflow-hidden">
       <div className="flex">
         {/* Route visualization placeholder - left side */}
-        <div className="w-48 h-32 bg-neutral-100 shrink-0 relative">
+        <div className="w-48 h-32 bg-secondary shrink-0 relative">
           <div className="flex items-center justify-center h-full">
-            <Location01Icon className="w-8 h-8 text-neutral-400" />
+            <Location01Icon className="w-8 h-8 text-muted-foreground" />
           </div>
         </div>
 
@@ -109,17 +109,17 @@ export function ActivityCard({ activity }: ActivityCardProps) {
             <div className="flex items-center gap-3">
               <span className="text-lg">{getSportIcon(activity.sport_type || activity.type)}</span>
               <div>
-                <h3 className="font-semibold text-neutral-900 mb-1">{activity.name}</h3>
-                <p className="text-sm text-neutral-600">
+                <h3 className="font-semibold text-foreground mb-1">{activity.name}</h3>
+                <p className="text-sm text-muted-foreground">
                   {activity.sport_type || activity.type}
                 </p>
               </div>
             </div>
             <div className="text-right">
-              <div className="text-sm font-medium text-neutral-900">
+              <div className="text-sm font-medium text-foreground">
                 {formatDate(activity.start_date_local)}
               </div>
-              <div className="text-lg font-bold text-neutral-900">
+              <div className="text-lg font-bold text-foreground">
                 {formatTime(activity)}
               </div>
             </div>
@@ -129,26 +129,26 @@ export function ActivityCard({ activity }: ActivityCardProps) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {hasDistance && (
               <div>
-                <div className="text-xs text-neutral-600">Distance</div>
-                <div className="text-lg font-bold text-neutral-900">
+                <div className="text-xs text-muted-foreground">Distance</div>
+                <div className="text-lg font-bold text-foreground">
                   {(activity.distance / 1000).toFixed(2)}km
                 </div>
               </div>
             )}
-            
+
             <div>
-              <div className="text-xs text-neutral-600">Duration</div>
-              <div className="text-lg font-bold text-neutral-900">
+              <div className="text-xs text-muted-foreground">Duration</div>
+              <div className="text-lg font-bold text-foreground">
                 {formatDuration(activity.moving_time)}
               </div>
             </div>
 
             {hasDistance && activity.average_speed && (
               <div>
-                <div className="text-xs text-neutral-600">
+                <div className="text-xs text-muted-foreground">
                   {(activity.sport_type || activity.type).toLowerCase() === 'ride' ? 'Speed' : 'Pace'}
                 </div>
-                <div className="text-lg font-bold text-neutral-900">
+                <div className="text-lg font-bold text-foreground">
                   {formatPace(activity.average_speed, activity.sport_type || activity.type)}
                 </div>
               </div>
@@ -156,11 +156,11 @@ export function ActivityCard({ activity }: ActivityCardProps) {
 
             {hasHeartRate && (
               <div>
-                <div className="text-xs text-neutral-600 flex items-center gap-1">
+                <div className="text-xs text-muted-foreground flex items-center gap-1">
                   <FavouriteIcon className="w-3 h-3" />
                   Avg HR
                 </div>
-                <div className="text-lg font-bold text-neutral-900">
+                <div className="text-lg font-bold text-foreground">
                   {Math.round(activity.average_heartrate)} bpm
                 </div>
               </div>
@@ -168,11 +168,11 @@ export function ActivityCard({ activity }: ActivityCardProps) {
 
             {hasElevation && (
               <div>
-                <div className="text-xs text-neutral-600 flex items-center gap-1">
+                <div className="text-xs text-muted-foreground flex items-center gap-1">
                   <ChartIncreaseIcon className="w-3 h-3" />
                   Elevation
                 </div>
-                <div className="text-lg font-bold text-neutral-900">
+                <div className="text-lg font-bold text-foreground">
                   {Math.round(activity.total_elevation_gain)}m
                 </div>
               </div>

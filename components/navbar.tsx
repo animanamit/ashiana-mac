@@ -118,18 +118,18 @@ export function Navbar() {
 
   return (
     <TooltipProvider>
-      <nav className="sticky top-0 z-50 h-10 border-b border-border/40 bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/60">
+      <nav className="sticky top-0 z-50 h-10 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="flex h-full items-center justify-between px-3">
           {/* Left side: Branding + Navigation */}
           <div className="flex items-center gap-8">
             {/* Branding */}
             <div className="flex items-center gap-1.5">
-              <div className="flex h-6 w-6 items-center justify-center rounded bg-primary text-primary-foreground">
+              <div className="flex h-6 w-6 items-center justify-center rounded bg-[hsl(193_65%_42%)] text-white">
                 <span className="text-xs font-semibold">A</span>
               </div>
               <div className="flex flex-col text-xs leading-tight">
-                <span className="font-medium">Ashiana</span>
-                <span className="text-[10px] text-muted-foreground">Personal Hub</span>
+                <span className="font-medium tracking-tight">Ashiana</span>
+                <span className="text-[10px] text-muted-foreground font-mono tracking-wider uppercase">Hub</span>
               </div>
             </div>
 
@@ -144,10 +144,10 @@ export function Navbar() {
                         href={item.href}
                         prefetch={true}
                         className={cn(
-                          "flex h-7 w-7 items-center justify-center rounded transition-colors",
+                          "flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-150",
                           isActive
-                            ? "bg-accent text-foreground"
-                            : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                            ? "bg-secondary text-foreground"
+                            : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                         )}
                       >
                         <item.icon className="h-4 w-4" />
@@ -190,7 +190,7 @@ export function Navbar() {
                 <button
                   onClick={handleLogout}
                   disabled={isLoggingOut}
-                  className="flex h-7 w-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
+                  className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground disabled:opacity-50"
                 >
                   <Logout01Icon className="h-4 w-4" />
                 </button>

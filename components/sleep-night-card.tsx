@@ -93,7 +93,7 @@ export const SleepNightCard = ({
             {formatDateInSingapore(sleepDate)}
           </p>
           {sleepIsNap && (
-            <span className="text-xs font-medium px-2 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <span className="text-xs font-medium px-2 py-1 rounded-full bg-amber-500/15 text-amber-400">
               Nap
             </span>
           )}
