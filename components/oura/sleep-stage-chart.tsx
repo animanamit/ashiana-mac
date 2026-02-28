@@ -18,7 +18,7 @@ const stageColors = {
   '1': { label: 'Deep', color: '#2d5a7b' },    // Dark blue (bottom of chart)
   '2': { label: 'Light', color: '#5cc8e8' },   // Bright cyan/turquoise
   '3': { label: 'REM', color: '#4a90c2' },     // Medium blue
-  '4': { label: 'Awake', color: '#f0ebe3' },   // Off-white/cream
+  '4': { label: 'Awake', color: '#8b7e74' },   // Muted warm gray
 } as const;
 
 interface SleepSegment {

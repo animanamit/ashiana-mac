@@ -262,8 +262,8 @@ export function GitHubContributions() {
               <span
                 className={`text-xs ml-1 ${
                   todayStats.today > todayStats.yesterday
-                    ? "text-green-600"
-                    : "text-red-600"
+                    ? "text-emerald-400"
+                    : "text-rose-400"
                 }`}
               >
                 {todayStats.today > todayStats.yesterday ? "+" : ""}
@@ -284,8 +284,8 @@ export function GitHubContributions() {
               <span
                 className={`text-xs ml-1 ${
                   weeklyStats.currentWeek > weeklyStats.lastWeek
-                    ? "text-green-600"
-                    : "text-red-600"
+                    ? "text-emerald-400"
+                    : "text-rose-400"
                 }`}
               >
                 {weeklyStats.currentWeek > weeklyStats.lastWeek ? "+" : ""}
@@ -306,8 +306,8 @@ export function GitHubContributions() {
               <span
                 className={`text-xs ml-1 ${
                   monthlyStats.currentMonth > monthlyStats.lastMonth
-                    ? "text-green-600"
-                    : "text-red-600"
+                    ? "text-emerald-400"
+                    : "text-rose-400"
                 }`}
               >
                 {monthlyStats.currentMonth > monthlyStats.lastMonth ? "+" : ""}

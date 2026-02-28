@@ -5,10 +5,10 @@ import { api } from "@/convex/_generated/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  ChartIncreaseIcon, 
-  Calendar01Icon, 
-  Target01Icon, 
+import {
+  ChartIncreaseIcon,
+  Calendar01Icon,
+  Target01Icon,
   FireIcon,
   Award01Icon,
   RefreshIcon,
@@ -17,48 +17,48 @@ import {
   AnalyticsUpIcon
 } from "hugeicons-react";
 import { useState } from "react";
-import { 
-  ChartContainer, 
-  ChartTooltip, 
+import {
+  ChartContainer,
+  ChartTooltip,
   ChartTooltipContent,
-  type ChartConfig 
+  type ChartConfig
 } from "@/components/ui/chart";
 import { BarChart, Bar, XAxis, YAxis } from "recharts";
 
 const activityChartConfig = {
   count: {
     label: "Problems Solved",
-    color: "#3b82f6",
+    color: "hsl(193, 65%, 42%)",
   },
 } satisfies ChartConfig;
 
 export const InsightsDashboard = () => {
   const [showDetailedStats, setShowDetailedStats] = useState(false);
   const insights = useQuery(api.insights.getInsights);
-  
+
   if (!insights) {
     return (
-      <Card className="border-0 bg-white dark:bg-gray-900">
+      <Card>
         <CardContent className="py-8">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="text-center text-slate-600 mt-4">Loading insights...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-2 border-border border-t-foreground/20 mx-auto"></div>
+          <p className="text-center text-muted-foreground mt-4">Loading insights...</p>
         </CardContent>
       </Card>
     );
   }
-  
+
   // Calculate week-over-week change using proper previous week data
   const weekChange = insights.completedThisWeek - insights.completedPreviousWeek;
-  const weekChangePercent = insights.completedPreviousWeek > 0 
+  const weekChangePercent = insights.completedPreviousWeek > 0
     ? Math.round((weekChange / insights.completedPreviousWeek) * 100)
     : 0;
-  
+
   // Format daily activity for chart
   const last7DaysActivity = Object.entries(insights.dailyActivity)
     .sort((a, b) => b[0].localeCompare(a[0]))
     .slice(0, 7)
     .reverse();
-  
+
   const chartData = last7DaysActivity.map(([date, count]) => {
     const dayName = new Date(date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' });
     return {
@@ -67,14 +67,14 @@ export const InsightsDashboard = () => {
       count
     };
   });
-  
+
   return (
     <div className="space-y-6">
       {/* Main Stats Row */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600 flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <Target01Icon className="w-4 h-4" />
               This Week
             </CardTitle>
@@ -84,68 +84,68 @@ export const InsightsDashboard = () => {
             <div className="flex items-center gap-1 text-sm">
               {weekChangePercent > 0 ? (
                 <>
-                  <ArrowUp01Icon className="w-4 h-4 text-green-500" />
-                  <span className="text-green-600">+{weekChangePercent}%</span>
+                  <ArrowUp01Icon className="w-4 h-4 text-emerald-400" />
+                  <span className="text-emerald-400">+{weekChangePercent}%</span>
                 </>
               ) : weekChangePercent < 0 ? (
                 <>
-                  <ArrowDown01Icon className="w-4 h-4 text-red-500" />
-                  <span className="text-red-600">{weekChangePercent}%</span>
+                  <ArrowDown01Icon className="w-4 h-4 text-rose-400" />
+                  <span className="text-rose-400">{weekChangePercent}%</span>
                 </>
               ) : (
-                <span className="text-gray-500">No change</span>
+                <span className="text-muted-foreground">No change</span>
               )}
-              <span className="text-gray-500">vs last week</span>
+              <span className="text-muted-foreground">vs last week</span>
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600 flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <Calendar01Icon className="w-4 h-4" />
               This Month
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{insights.completedThisMonth}</div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               Last 30 days: {insights.completedLast30Days}
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600 flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <FireIcon className="w-4 h-4" />
               Current Streak
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{insights.currentStreak} days</div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               Max: {insights.maxStreak} days
             </div>
           </CardContent>
         </Card>
-        
+
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600 flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <RefreshIcon className="w-4 h-4" />
               Reviews
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{insights.problemsNeedingReview}</div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               Problems to review
             </div>
           </CardContent>
         </Card>
       </div>
-      
+
       {/* Activity Chart */}
       <Card>
         <CardHeader>
@@ -160,17 +160,17 @@ export const InsightsDashboard = () => {
               <BarChart data={chartData}>
                 <XAxis dataKey="day" axisLine={false} tickLine={false} />
                 <YAxis hide />
-                <ChartTooltip 
+                <ChartTooltip
                   content={<ChartTooltipContent />}
                   labelFormatter={(label) => `${label}`}
                 />
-                <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="hsl(193, 65%, 42%)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ChartContainer>
           </div>
         </CardContent>
       </Card>
-      
+
       {/* Difficulty Breakdown */}
       <Card>
         <CardHeader>
@@ -191,35 +191,35 @@ export const InsightsDashboard = () => {
         <CardContent>
           <div className="space-y-4">
             {Object.entries(insights.difficultyStats).map(([difficulty, stats]) => {
-              const percentage = stats.total > 0 
+              const percentage = stats.total > 0
                 ? Math.round((stats.completed / stats.total) * 100)
                 : 0;
-              
+
               const difficultyColors = {
-                Easy: "bg-green-500",
-                Medium: "bg-yellow-500",
-                Hard: "bg-red-500"
+                Easy: "bg-emerald-500",
+                Medium: "bg-amber-500",
+                Hard: "bg-rose-500"
               };
-              
+
               return (
                 <div key={difficulty}>
                   <div className="flex justify-between items-center mb-2">
                     <div className="flex items-center gap-2">
                       <span className="font-medium">{difficulty}</span>
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-muted-foreground">
                         {stats.completed} / {stats.total}
                       </span>
                     </div>
                     <span className="text-sm font-medium">{percentage}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className={`${difficultyColors[difficulty as keyof typeof difficultyColors]} h-2 rounded-full transition-all duration-300`}
+                  <div className="w-full bg-secondary rounded-full h-1.5">
+                    <div
+                      className={`${difficultyColors[difficulty as keyof typeof difficultyColors]} h-1.5 rounded-full transition-all duration-300`}
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
                   {showDetailedStats && (
-                    <div className="mt-2 text-sm text-gray-600 flex gap-4">
+                    <div className="mt-2 text-sm text-muted-foreground flex gap-4">
                       <span>This week: {stats.completedThisWeek}</span>
                       <span>This month: {stats.completedThisMonth}</span>
                     </div>
@@ -230,7 +230,7 @@ export const InsightsDashboard = () => {
           </div>
         </CardContent>
       </Card>
-      
+
       {/* Time Period Stats */}
       {showDetailedStats && (
         <Card>
@@ -244,33 +244,33 @@ export const InsightsDashboard = () => {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               <div>
                 <div className="text-2xl font-bold">{insights.completedToday}</div>
-                <div className="text-sm text-gray-600">Today</div>
+                <div className="text-sm text-muted-foreground">Today</div>
               </div>
               <div>
                 <div className="text-2xl font-bold">{insights.completedLast7Days}</div>
-                <div className="text-sm text-gray-600">Last 7 days</div>
+                <div className="text-sm text-muted-foreground">Last 7 days</div>
               </div>
               <div>
                 <div className="text-2xl font-bold">{insights.completedLast30Days}</div>
-                <div className="text-sm text-gray-600">Last 30 days</div>
+                <div className="text-sm text-muted-foreground">Last 30 days</div>
               </div>
               <div>
                 <div className="text-2xl font-bold">{insights.completedLast90Days}</div>
-                <div className="text-sm text-gray-600">Last 90 days</div>
+                <div className="text-sm text-muted-foreground">Last 90 days</div>
               </div>
               <div>
                 <div className="text-2xl font-bold">{insights.totalReviews}</div>
-                <div className="text-sm text-gray-600">Total reviews</div>
+                <div className="text-sm text-muted-foreground">Total reviews</div>
               </div>
               <div>
                 <div className="text-2xl font-bold">{insights.averageReviewsPerProblem}</div>
-                <div className="text-sm text-gray-600">Avg reviews/problem</div>
+                <div className="text-sm text-muted-foreground">Avg reviews/problem</div>
               </div>
             </div>
           </CardContent>
         </Card>
       )}
-      
+
       {/* Category Breakdown */}
       {showDetailedStats && insights.topCategories.length > 0 && (
         <Card>
@@ -288,13 +288,13 @@ export const InsightsDashboard = () => {
                     </Badge>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-32 bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-500 h-2 rounded-full"
+                    <div className="w-32 bg-secondary rounded-full h-1.5">
+                      <div
+                        className="bg-[hsl(193_65%_42%)] h-1.5 rounded-full"
                         style={{ width: `${cat.percentage}%` }}
                       />
                     </div>
-                    <span className="text-sm text-gray-600 w-12 text-right">
+                    <span className="text-sm text-muted-foreground w-12 text-right">
                       {cat.percentage}%
                     </span>
                   </div>
